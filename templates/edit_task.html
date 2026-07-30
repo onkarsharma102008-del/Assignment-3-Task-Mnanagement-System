@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Edit Task</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Edit Task</h1>
+
+        <form method="POST">
+
+            <label>Task Title</label><br>
+            <input type="text" name="title" value="{{ task[1] }}" required><br><br>
+
+            <label>Description</label><br>
+            <textarea name="description" rows="5" cols="40" required>{{ task[2] }}</textarea><br><br>
+
+            <label>Status</label><br>
+            <select name="status">
+                <option value="Pending"
+                    {% if task[3] == "Pending" %}selected{% endif %}>
+                    Pending
+                </option>
+
+                <option value="Completed"
+                    {% if task[3] == "Completed" %}selected{% endif %}>
+                    Completed
+                </option>
+            </select>
+
+            <br><br>
+
+            <button type="submit">Update Task</button>
+
+        </form>
+
+        <br>
+
+        <a href="/tasks">📋 Back to Tasks</a> |
+        <a href="/">🏠 Home</a>
+
+    </div>
+
+</body>
+</html>
